@@ -76,6 +76,37 @@ internal sealed class PhemexRestClientFuturesApi : IPhemexRestClientFuturesApi
     }
 
     /// <inheritdoc />
+    public Task<HttpResult<PhemexHistoryPage<PhemexFuturesUserTrade>>> GetUserTradesAsync(string currency, string? symbol = null, int? executionType = null, int offset = 0, int limit = 200, bool withCount = true, CancellationToken ct = default)
+    {
+        var parameters = HistoryParameters(currency, symbol, offset, limit, withCount);
+        parameters.AddOptional("execType", executionType);
+        return _transport.SendDataAsync<PhemexHistoryPage<PhemexFuturesUserTrade>>(Definitions.GetOrCreate(HttpMethod.Get, "/exchange/order/v2/tradingList", PhemexExchange.RateLimiter.PhemexRestOther, 1, true), parameters, ct);
+    }
+
+    /// <inheritdoc />
+    public Task<HttpResult<PhemexHistoryPage<PhemexClosedPosition>>> GetClosedPositionsAsync(string? currency = null, string? symbol = null, int offset = 0, int limit = 200, bool withCount = true, CancellationToken ct = default)
+    {
+        if (string.IsNullOrEmpty(currency) && string.IsNullOrEmpty(symbol))
+            throw new ArgumentException("Phemex requires a currency or symbol for closed positions.");
+
+        var parameters = HistoryParameters(currency, symbol, offset, limit, withCount);
+        return _transport.SendDataAsync<PhemexHistoryPage<PhemexClosedPosition>>(Definitions.GetOrCreate(HttpMethod.Get, "/api-data/g-futures/closedPosition", PhemexExchange.RateLimiter.PhemexRestOther, 1, true), parameters, ct);
+    }
+
+    private static Parameters HistoryParameters(string? currency, string? symbol, int offset, int limit, bool withCount)
+    {
+        var parameters = new Parameters(PhemexExchange._parameterSerializationSettings)
+        {
+            { "offset", offset },
+            { "limit", limit },
+            { "withCount", withCount ? "true" : "false" }
+        };
+        parameters.AddOptional("currency", currency);
+        parameters.AddOptional("symbol", symbol);
+        return parameters;
+    }
+
+    /// <inheritdoc />
     public Task<HttpResult<string>> SetPositionModeAsync(string symbol, string positionMode, CancellationToken ct = default)
         => _transport.SendDataAsync<string>(Trading(HttpMethod.Put, "/g-positions/switch-pos-mode-sync"), new Parameters(PhemexExchange._parameterSerializationSettings) { { "symbol", symbol }, { "targetPosMode", positionMode } }, ct);
 

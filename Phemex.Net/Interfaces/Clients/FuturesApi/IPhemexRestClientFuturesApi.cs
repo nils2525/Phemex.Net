@@ -22,6 +22,14 @@ public interface IPhemexRestClientFuturesApi
     Task<HttpResult<PhemexFuturesHistoryOrder[]>> GetOrdersAsync(string symbol, string? orderId = null, string? clientOrderId = null, CancellationToken ct = default);
     /// <summary>Gets execution history with offset pagination. <see href="https://phemex-docs.github.io/#query-trades-history" />.</summary>
     Task<HttpResult<PhemexFuturesTrade[]>> GetTradesAsync(string symbol, DateTime? startTime = null, DateTime? endTime = null, int? offset = null, int? limit = null, CancellationToken ct = default);
+    /// <summary>
+    /// Gets the account's USD-margined fills by settlement currency. <see href="https://phemex-docs.github.io/#query-user-trade-2" />.
+    /// </summary>
+    Task<HttpResult<PhemexHistoryPage<PhemexFuturesUserTrade>>> GetUserTradesAsync(string currency, string? symbol = null, int? executionType = null, int offset = 0, int limit = 200, bool withCount = true, CancellationToken ct = default);
+    /// <summary>
+    /// Gets closed USD-margined positions by currency or symbol. <see href="https://phemex-docs.github.io/#query-closed-positions" />.
+    /// </summary>
+    Task<HttpResult<PhemexHistoryPage<PhemexClosedPosition>>> GetClosedPositionsAsync(string? currency = null, string? symbol = null, int offset = 0, int limit = 200, bool withCount = true, CancellationToken ct = default);
     /// <summary>Switches OneWay or Hedged position mode. <see href="https://phemex-docs.github.io/#switch-position-mode-synchronously" />.</summary>
     Task<HttpResult<string>> SetPositionModeAsync(string symbol, string positionMode, CancellationToken ct = default);
     /// <summary>Sets signed leverage: negative for cross and positive for isolated. <see href="https://phemex-docs.github.io/#set-leverage-2" />.</summary>

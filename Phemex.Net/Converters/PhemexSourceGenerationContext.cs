@@ -15,6 +15,8 @@ namespace Phemex.Net.Converters
     [JsonSerializable(typeof(PhemexDataResult<PhemexRows<PhemexFuturesOrder>>))]
     [JsonSerializable(typeof(PhemexDataResult<PhemexRows<PhemexFuturesHistoryOrder>>))]
     [JsonSerializable(typeof(PhemexDataResult<PhemexRows<PhemexFuturesTrade>>))]
+    [JsonSerializable(typeof(PhemexDataResult<PhemexHistoryPage<PhemexFuturesUserTrade>>))]
+    [JsonSerializable(typeof(PhemexDataResult<PhemexHistoryPage<PhemexClosedPosition>>))]
     [JsonSerializable(typeof(PhemexDataResult<PhemexRows<PhemexFundingRate>>))]
     [JsonSerializable(typeof(PhemexDataResult<PhemexRows<PhemexFundingFee>>))]
     [JsonSerializable(typeof(PhemexDataResult<PhemexWalletTransfer>))]
